@@ -1,0 +1,6 @@
+pandas
+numpy
+windpowerlib
+pvlib
+
+

@@ -1,0 +1,13 @@
+Make sure you have Python and Visual Studio Code installed first!
+
+Right click any white space in this directory, then click 'Open in Terminal'.
+
+Type 'pip install -r requirements.txt'. (Note, you only need to do this the first time you run this).
+
+Then type 'python scripts/main.py'. If this doesn't work.
+
+With Visual Studio Code, select 'File->Open Folder...' and select 'Create Traces'. Find 'run_parallel.py' in 'scripts' and click run.
+
+
+
+
