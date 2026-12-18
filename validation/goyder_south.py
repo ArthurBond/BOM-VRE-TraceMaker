@@ -130,7 +130,11 @@ def main() -> None:
     mc, oc = calibrated.loc[CAL[0]:VAL[1]].align(obs, join="inner")
     month = pd.DataFrame({"model": mc, "obs": oc}).resample("MS").mean()
     res["scada"]["monthly"] = {str(i.date())[:7]: [round(r.model, 4), round(r.obs, 4)] for i, r in month.iterrows()}
-    wk = pd.DataFrame({"model": calibrated, "obs": obs}).loc["2025-07-01 00:30":"2025-07-15 00:00"]
+    # Chart sample: the held-out fortnight (starting on a Monday) with the fewest capped half-hours.
+    have = obs.loc[v].resample("D").count()
+    starts = [d for d in have.index if d.dayofweek == 0 and d + pd.Timedelta(days=14) <= have.index[-1]]
+    first = max(starts, key=lambda d: have.loc[d:d + pd.Timedelta(days=13)].sum())
+    wk = pd.DataFrame({"model": calibrated, "obs": obs}).loc[first + pd.Timedelta(minutes=30):first + pd.Timedelta(days=14)]
     res["scada"]["sample_fortnight"] = {"time": [str(t) for t in wk.index], "model": wk.model.round(4).tolist(),
                                         "obs": [None if pd.isna(x) else round(x, 4) for x in wk.obs]}
 

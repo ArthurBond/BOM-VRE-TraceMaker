@@ -99,7 +99,7 @@ probably about 15 minutes earlier than these (inferred, not confirmed by AEMO). 
 
 Known limits: the GE 5.5-158 power curve is not public, so the curve is generic for its specific
 power. The fitted speed scale (0.89) also absorbs any error in hub height, which is taken as 150 m.
-One wind farm is one test.
+One wind farm is one test. Solar has a sanity check only (32% annual capacity factor for tracking panels near Burra in 2023-24) and is not yet validated against a measured solar farm.
 
 ## Tests
 

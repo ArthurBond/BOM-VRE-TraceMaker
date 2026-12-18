@@ -11,9 +11,9 @@ Hourly radiation is a mean over the hour, stamped at the half hour. Times are UT
 | `BWD03` | 0 to 3 km AGL Bulk Wind Difference | m s-1 |  | 1hr | 197901 | 202608 |
 | `BWD06` | 0 to 6 km AGL Bulk Wind Difference | m s-1 |  | 1hr | 197901 | 202608 |
 | `CAPE` | Convective Available Potential Energy | J kg-1 |  | 1hr, day, mon | 197901 | 202608 |
-| `CAPEmax` |  |  |  | day, mon | 197901 | 202608 |
+| `CAPEmax` | Daily Maximum Convective Available Potential Energy | J kg-1 |  | day, mon | 197901 | 202608 |
 | `CIN` | Convective Inhibition | J kg-1 |  | 1hr, day, mon | 197901 | 202608 |
-| `CINmax` |  |  |  | day, mon | 197901 | 202608 |
+| `CINmax` | Daily Maximum Convective Inhibition | J kg-1 |  | day, mon | 197901 | 202608 |
 | `clh` | High Level Cloud Fraction | % |  | 1hr, day, mon | 197901 | 202608 |
 | `clivi` | Ice Water Path | kg m-2 |  | 1hr, day, mon | 197901 | 202608 |
 | `cll` | Low Level Cloud Fraction | % |  | 1hr, day, mon | 197901 | 202608 |
@@ -31,7 +31,7 @@ Hourly radiation is a mean over the hour, stamped at the half hour. Times are UT
 | `ESRHr` | Effective Storm-Relative Helicity for Bunkers Right Mover | m2 s-2 |  | 1hr | 197901 | 202608 |
 | `evspsbl` | Evaporation Including Sublimation and Transpiration | kg m-2 s-1 |  | 1hr, day, mon | 197901 | 202608 |
 | `evspsblpot` | Potential Evapotranspiration | kg m-2 s-1 |  | 1hr, day, mon | 197901 | 202608 |
-| `flashrate` |  |  |  | 1hr | 197901 | 202608 |
+| `flashrate` | Flash rate of lightning | m-2 s-1 |  | 1hr | 197901 | 202608 |
 | `fogfraction` | Fog fraction at 1.5m | 1 |  | 1hr | 197901 | 202608 |
 | `FZL` | Freezing Level Height AGL | m |  | 1hr | 197901 | 202608 |
 | `helicity` | Updraft Helicity (2000-5000m) | m2 s-2 |  | 20min | 197901 | 202608 |
@@ -42,7 +42,7 @@ Hourly radiation is a mean over the hour, stamped at the half hour. Times are UT
 | `hurs` | Near-Surface Relative Humidity | % |  | 1hr, day, mon | 197901 | 202608 |
 | `hus10` | Specific Humidity | 1 | 10 hPa | 3hr, day, mon | 197901 | 202608 |
 | `hus100` | Specific Humidity | 1 | 100 hPa | 3hr, day, mon | 197901 | 202608 |
-| `hus1000` | pressure | hPa | 1000 hPa | 1hr, day, mon | 197901 | 202608 |
+| `hus1000` | Specific Humidity | 1 | 1000 hPa | 1hr, day, mon | 197901 | 202608 |
 | `hus150` | Specific Humidity | 1 | 150 hPa | 3hr, day, mon | 197901 | 202608 |
 | `hus20` | Specific Humidity | 1 | 20 hPa | 3hr, day, mon | 197901 | 202608 |
 | `hus200` | Specific Humidity | 1 | 200 hPa | 1hr, day, mon | 197901 | 202608 |
@@ -52,16 +52,16 @@ Hourly radiation is a mean over the hour, stamped at the half hour. Times are UT
 | `hus400` | Specific Humidity | 1 | 400 hPa | 1hr, day, mon | 197901 | 202608 |
 | `hus50` | Specific Humidity | 1 | 50 hPa | 3hr, day, mon | 197901 | 202608 |
 | `hus500` | Specific Humidity | 1 | 500 hPa | 1hr, day, mon | 197901 | 202608 |
-| `hus600` | pressure | hPa | 600 hPa | 1hr, day, mon | 197901 | 202608 |
+| `hus600` | Specific Humidity | 1 | 600 hPa | 1hr, day, mon | 197901 | 202608 |
 | `hus70` | Specific Humidity | 1 | 70 hPa | 3hr, day, mon | 197901 | 202608 |
-| `hus700` | pressure | hPa | 700 hPa | 1hr, day, mon | 197901 | 202608 |
-| `hus750` | pressure | hPa | 750 hPa | 1hr, day, mon | 197901 | 202608 |
-| `hus800` | pressure | hPa | 800 hPa | 1hr, day, mon | 197901 | 202608 |
-| `hus850` | pressure | hPa | 850 hPa | 1hr, day, mon | 197901 | 202608 |
-| `hus900` | pressure | hPa | 900 hPa | 1hr, day, mon | 197901 | 202608 |
-| `hus925` | pressure | hPa | 925 hPa | 1hr, day, mon | 197901 | 202608 |
-| `hus950` | pressure | hPa | 950 hPa | 1hr, day, mon | 197901 | 202608 |
-| `hus975` | pressure | hPa | 975 hPa | 1hr, day, mon | 197901 | 202608 |
+| `hus700` | Specific Humidity | 1 | 700 hPa | 1hr, day, mon | 197901 | 202608 |
+| `hus750` | Specific Humidity | 1 | 750 hPa | 1hr, day, mon | 197901 | 202608 |
+| `hus800` | Specific Humidity | 1 | 800 hPa | 1hr, day, mon | 197901 | 202608 |
+| `hus850` | Specific Humidity | 1 | 850 hPa | 1hr, day, mon | 197901 | 202608 |
+| `hus900` | Specific Humidity | 1 | 900 hPa | 1hr, day, mon | 197901 | 202608 |
+| `hus925` | Specific Humidity | 1 | 925 hPa | 1hr, day, mon | 197901 | 202608 |
+| `hus950` | Specific Humidity | 1 | 950 hPa | 1hr, day, mon | 197901 | 202608 |
+| `hus975` | Specific Humidity | 1 | 975 hPa | 1hr, day, mon | 197901 | 202608 |
 | `huss` | Near-Surface Specific Humidity | 1 |  | 20min, 1hr, day, mon | 197901 | 202608 |
 | `LR03` | 0 to 3 km AGL Lapse Rate | K m-1 |  | 1hr | 197901 | 202608 |
 | `LR75` | 700 to 500 hPa Lapse Rate | K m-1 |  | 1hr | 197901 | 202608 |
@@ -87,12 +87,12 @@ Hourly radiation is a mean over the hour, stamped at the half hour. Times are UT
 | `MULPLtemp` | Lifted Parcel Level Temperature of Most-Unstable Parcel | K |  | 1hr | 197901 | 202608 |
 | `orog` | Surface Altitude | m |  | fx |  |  |
 | `pr` | Precipitation | kg m-2 s-1 |  | 1hr, day, mon | 197901 | 202608 |
-| `prga` |  |  |  | 20min, 1hr | 197901 | 202608 |
+| `prga` | Graupel Sediment Rate | kg kg-1 s-1 |  | 20min, 1hr | 197901 | 202608 |
 | `prhmax` | Daily Maximum Hourly Precipitation Rate | kg m-2 s-1 |  | day, mon | 197901 | 202608 |
-| `prmax` |  |  |  | 1hr | 197901 | 202608 |
+| `prmax` | Hourly Maximum Precipitation Rate | kg m-2 s-1 |  | 1hr | 197901 | 202608 |
 | `prra` | Large Scale Rainfall Rate | kg m-2 s-1 |  | 20min, 1hr | 197901 | 202608 |
 | `prsn` | Snowfall Flux | kg m-2 s-1 |  | 20min, 1hr, day, mon | 197901 | 202608 |
-| `prsnmax` |  |  |  | 1hr | 197901 | 202608 |
+| `prsnmax` | Hourly Maximum Snowfall Flux | kg m-2 s-1 |  | 1hr | 197901 | 202608 |
 | `prw` | Water Vapor Path | kg m-2 |  | 1hr, day, mon | 197901 | 202608 |
 | `ps` | Surface Air Pressure | Pa |  | 1hr, day, mon | 197901 | 202608 |
 | `psl` | Sea Level Pressure | Pa |  | 20min, 1hr, day, mon | 197901 | 202608 |
@@ -117,7 +117,7 @@ Hourly radiation is a mean over the hour, stamped at the half hour. Times are UT
 | `rsutcs` | TOA Outgoing Clear-Sky Shortwave Radiation | W m-2 |  | 1hr, day, mon | 197901 | 202608 |
 | `sfcMoisflx` | Surface Total Moisture Flux | kg m-2 s-1 |  | 3hr | 197901 | 202608 |
 | `sfcWind` | Near-Surface Wind Speed | m s-1 |  | 1hr, day, mon | 197901 | 202608 |
-| `sfcWind10minmean` |  |  |  | 3hr | 197901 | 202608 |
+| `sfcWind10minmean` | 10 minute average wind speed on the hour | m s-1 |  | 3hr | 197901 | 202608 |
 | `sfcWindmax` | Hourly Maximum Near-Surface Wind Speed | m s-1 |  | 1hr, day, mon | 197901 | 202608 |
 | `sftlf` | Percentage of the grid  cell occupied by land (including lakes) | % |  | fx |  |  |
 | `snd` | Snow Depth | m |  | 3hr, day, mon | 197901 | 202608 |
@@ -131,7 +131,7 @@ Hourly radiation is a mean over the hour, stamped at the half hour. Times are UT
 | `sund` | Daily Duration of Sunshine | s |  | day, mon | 197901 | 202608 |
 | `ta10` | Air Temperature | K | 10 hPa | 3hr, day, mon | 197901 | 202608 |
 | `ta100` | Air Temperature | K | 100 hPa | 3hr, day, mon | 197901 | 202608 |
-| `ta1000` | pressure | hPa | 1000 hPa | 1hr, day, mon | 197901 | 202608 |
+| `ta1000` | Air Temperature | K | 1000 hPa | 1hr, day, mon | 197901 | 202608 |
 | `ta100m` | Air Temperature at 100m | K | 100 m | 20min, 1hr, day, mon | 197901 | 202608 |
 | `ta150` | Air Temperature | K | 150 hPa | 3hr, day, mon | 197901 | 202608 |
 | `ta1500m` | Air Temperature at 1500m | K | 1500 m | 20min, 1hr, day, mon | 197901 | 202608 |
@@ -147,17 +147,17 @@ Hourly radiation is a mean over the hour, stamped at the half hour. Times are UT
 | `ta50` | Air Temperature | K | 50 hPa | 3hr, day, mon | 197901 | 202608 |
 | `ta500` | Air Temperature | K | 500 hPa | 1hr, day, mon | 197901 | 202608 |
 | `ta50m` | Air Temperature at 50m | K | 50 m | 20min, 1hr, day, mon | 197901 | 202608 |
-| `ta600` | pressure | hPa | 600 hPa | 1hr, day, mon | 197901 | 202608 |
+| `ta600` | Air Temperature | K | 600 hPa | 1hr, day, mon | 197901 | 202608 |
 | `ta70` | Air Temperature | K | 70 hPa | 3hr, day, mon | 197901 | 202608 |
-| `ta700` | pressure | hPa | 700 hPa | 1hr, day, mon | 197901 | 202608 |
-| `ta750` | pressure | hPa | 750 hPa | 1hr, day, mon | 197901 | 202608 |
-| `ta800` | pressure | hPa | 800 hPa | 1hr, day, mon | 197901 | 202608 |
-| `ta850` | pressure | hPa | 850 hPa | 1hr, day, mon | 197901 | 202608 |
-| `ta900` | pressure | hPa | 900 hPa | 1hr, day, mon | 197901 | 202608 |
-| `ta925` | pressure | hPa | 925 hPa | 1hr, day, mon | 197901 | 202608 |
-| `ta950` | pressure | hPa | 950 hPa | 1hr, day, mon | 197901 | 202608 |
-| `ta975` | pressure | hPa | 975 hPa | 1hr, day, mon | 197901 | 202608 |
-| `tas` |  |  |  | 20min, 1hr, day, mon | 197901 | 202608 |
+| `ta700` | Air Temperature | K | 700 hPa | 1hr, day, mon | 197901 | 202608 |
+| `ta750` | Air Temperature | K | 750 hPa | 1hr, day, mon | 197901 | 202608 |
+| `ta800` | Air Temperature | K | 800 hPa | 1hr, day, mon | 197901 | 202608 |
+| `ta850` | Air Temperature | K | 850 hPa | 1hr, day, mon | 197901 | 202608 |
+| `ta900` | Air Temperature | K | 900 hPa | 1hr, day, mon | 197901 | 202608 |
+| `ta925` | Air Temperature | K | 925 hPa | 1hr, day, mon | 197901 | 202608 |
+| `ta950` | Air Temperature | K | 950 hPa | 1hr, day, mon | 197901 | 202608 |
+| `ta975` | Air Temperature | K | 975 hPa | 1hr, day, mon | 197901 | 202608 |
+| `tas` | Near-Surface Air Temperature | K |  | 20min, 1hr, day, mon | 197901 | 202608 |
 | `tasmax` | Hourly Maximum Near-Surface Air Temperature | K |  | 1hr, day, mon | 197901 | 202608 |
 | `tasmean` | Hourly Mean Near-Surface Air Temperature | K |  | 1hr | 197901 | 202608 |
 | `tasmin` | Hourly Minimum Near-Surface Air Temperature | K |  | 1hr, day, mon | 197901 | 202608 |
@@ -165,15 +165,15 @@ Hourly radiation is a mean over the hour, stamped at the half hour. Times are UT
 | `tauv` | Surface Downward Northward Wind Stress | Pa |  | 3hr, day, mon | 197901 | 202608 |
 | `throughfall` | Canopy Throughfall Rate | kg m-2 s-1 |  | 3hr | 197901 | 202608 |
 | `ts` | Surface Temperature | K |  | 20min, 1hr, day, mon | 197901 | 202608 |
-| `tsl` |  |  |  | 3hr, day, mon | 197901 | 202608 |
+| `tsl` | Temperature of Soil | K |  | 3hr, day, mon | 197901 | 202608 |
 | `tsmean` | Mean Houly Surface Temperature | K |  | 1hr | 197901 | 202608 |
-| `twiso` |  |  |  | 1hr, day, mon | 197901 | 202608 |
-| `twisomax` |  |  |  | day, mon | 197901 | 202608 |
-| `twpse` |  |  |  | 1hr, day, mon | 197901 | 202608 |
-| `twpsemax` |  |  |  | day, mon | 197901 | 202608 |
+| `twiso` | Isobaric wet-bulb temperature | K |  | 1hr, day, mon | 197901 | 202608 |
+| `twisomax` | Daily Maximum Isobaric wet-bulb temperature | K |  | day, mon | 197901 | 202608 |
+| `twpse` | Pseudo wet-bulb temperature | K |  | 1hr, day, mon | 197901 | 202608 |
+| `twpsemax` | Daily Maximum Pseudo wet-bulb temperature | K |  | day, mon | 197901 | 202608 |
 | `ua10` | Eastward Wind | m s-1 | 10 hPa | 3hr, day, mon | 197901 | 202608 |
 | `ua100` | Eastward Wind | m s-1 | 100 hPa | 3hr, day, mon | 197901 | 202608 |
-| `ua1000` | pressure | hPa | 1000 hPa | 1hr, day, mon | 197901 | 202608 |
+| `ua1000` | Eastward Wind | m s-1 | 1000 hPa | 1hr, day, mon | 197901 | 202608 |
 | `ua100m` | Eastward Wind at 100m | m s-1 | 100 m | 20min, 1hr, day, mon | 197901 | 202608 |
 | `ua150` | Eastward Wind | m s-1 | 150 hPa | 3hr, day, mon | 197901 | 202608 |
 | `ua1500m` | Eastward Wind at 1500m | m s-1 | 1500 m | 20min, 1hr, day, mon | 197901 | 202608 |
@@ -189,21 +189,21 @@ Hourly radiation is a mean over the hour, stamped at the half hour. Times are UT
 | `ua50` | Eastward Wind | m s-1 | 50 hPa | 3hr, day, mon | 197901 | 202608 |
 | `ua500` | Eastward Wind | m s-1 | 500 hPa | 1hr, day, mon | 197901 | 202608 |
 | `ua50m` | Eastward Wind at 50m | m s-1 | 50 m | 20min, 1hr, day, mon | 197901 | 202608 |
-| `ua600` | pressure | hPa | 600 hPa | 1hr, day, mon | 197901 | 202608 |
+| `ua600` | Eastward Wind | m s-1 | 600 hPa | 1hr, day, mon | 197901 | 202608 |
 | `ua70` | Eastward Wind | m s-1 | 70 hPa | 3hr, day, mon | 197901 | 202608 |
-| `ua700` | pressure | hPa | 700 hPa | 1hr, day, mon | 197901 | 202608 |
-| `ua750` | pressure | hPa | 750 hPa | 1hr, day, mon | 197901 | 202608 |
-| `ua800` | pressure | hPa | 800 hPa | 1hr, day, mon | 197901 | 202608 |
-| `ua850` | pressure | hPa | 850 hPa | 1hr, day, mon | 197901 | 202608 |
-| `ua900` | pressure | hPa | 900 hPa | 1hr, day, mon | 197901 | 202608 |
-| `ua925` | pressure | hPa | 925 hPa | 1hr, day, mon | 197901 | 202608 |
-| `ua950` | pressure | hPa | 950 hPa | 1hr, day, mon | 197901 | 202608 |
-| `ua975` | pressure | hPa | 975 hPa | 1hr, day, mon | 197901 | 202608 |
-| `uas` |  |  |  | 20min, 1hr, day, mon | 197901 | 202608 |
+| `ua700` | Eastward Wind | m s-1 | 700 hPa | 1hr, day, mon | 197901 | 202608 |
+| `ua750` | Eastward Wind | m s-1 | 750 hPa | 1hr, day, mon | 197901 | 202608 |
+| `ua800` | Eastward Wind | m s-1 | 800 hPa | 1hr, day, mon | 197901 | 202608 |
+| `ua850` | Eastward Wind | m s-1 | 850 hPa | 1hr, day, mon | 197901 | 202608 |
+| `ua900` | Eastward Wind | m s-1 | 900 hPa | 1hr, day, mon | 197901 | 202608 |
+| `ua925` | Eastward Wind | m s-1 | 925 hPa | 1hr, day, mon | 197901 | 202608 |
+| `ua950` | Eastward Wind | m s-1 | 950 hPa | 1hr, day, mon | 197901 | 202608 |
+| `ua975` | Eastward Wind | m s-1 | 975 hPa | 1hr, day, mon | 197901 | 202608 |
+| `uas` | Eastward Near-Surface Wind | m s-1 |  | 20min, 1hr, day, mon | 197901 | 202608 |
 | `uasmean` | Eastward Near-Surface Wind | m s-1 |  | 1hr | 197901 | 202608 |
 | `va10` | Northward Wind | m s-1 | 10 hPa | 3hr, day, mon | 197901 | 202608 |
 | `va100` | Northward Wind | m s-1 | 100 hPa | 3hr, day, mon | 197901 | 202608 |
-| `va1000` | pressure | hPa | 1000 hPa | 1hr, day, mon | 197901 | 202608 |
+| `va1000` | Northward Wind | m s-1 | 1000 hPa | 1hr, day, mon | 197901 | 202608 |
 | `va100m` | Northward Wind at 100m | m s-1 | 100 m | 20min, 1hr, day, mon | 197901 | 202608 |
 | `va150` | Northward Wind | m s-1 | 150 hPa | 3hr, day, mon | 197901 | 202608 |
 | `va1500m` | Northward Wind at 1500m | m s-1 | 1500 m | 20min, 1hr, day, mon | 197901 | 202608 |
@@ -219,22 +219,22 @@ Hourly radiation is a mean over the hour, stamped at the half hour. Times are UT
 | `va50` | Northward Wind | m s-1 | 50 hPa | 3hr, day, mon | 197901 | 202608 |
 | `va500` | Northward Wind | m s-1 | 500 hPa | 1hr, day, mon | 197901 | 202608 |
 | `va50m` | Northward Wind at 50m | m s-1 | 50 m | 20min, 1hr, day, mon | 197901 | 202608 |
-| `va600` | pressure | hPa | 600 hPa | 1hr, day, mon | 197901 | 202608 |
+| `va600` | Northward Wind | m s-1 | 600 hPa | 1hr, day, mon | 197901 | 202608 |
 | `va70` | Northward Wind | m s-1 | 70 hPa | 3hr, day, mon | 197901 | 202608 |
-| `va700` | pressure | hPa | 700 hPa | 1hr, day, mon | 197901 | 202608 |
-| `va750` | pressure | hPa | 750 hPa | 1hr, day, mon | 197901 | 202608 |
-| `va800` | pressure | hPa | 800 hPa | 1hr, day, mon | 197901 | 202608 |
-| `va850` | pressure | hPa | 850 hPa | 1hr, day, mon | 197901 | 202608 |
-| `va900` | pressure | hPa | 900 hPa | 1hr, day, mon | 197901 | 202608 |
-| `va925` | pressure | hPa | 925 hPa | 1hr, day, mon | 197901 | 202608 |
-| `va950` | pressure | hPa | 950 hPa | 1hr, day, mon | 197901 | 202608 |
-| `va975` | pressure | hPa | 975 hPa | 1hr, day, mon | 197901 | 202608 |
-| `vas` |  |  |  | 20min, 1hr, day, mon | 197901 | 202608 |
+| `va700` | Northward Wind | m s-1 | 700 hPa | 1hr, day, mon | 197901 | 202608 |
+| `va750` | Northward Wind | m s-1 | 750 hPa | 1hr, day, mon | 197901 | 202608 |
+| `va800` | Northward Wind | m s-1 | 800 hPa | 1hr, day, mon | 197901 | 202608 |
+| `va850` | Northward Wind | m s-1 | 850 hPa | 1hr, day, mon | 197901 | 202608 |
+| `va900` | Northward Wind | m s-1 | 900 hPa | 1hr, day, mon | 197901 | 202608 |
+| `va925` | Northward Wind | m s-1 | 925 hPa | 1hr, day, mon | 197901 | 202608 |
+| `va950` | Northward Wind | m s-1 | 950 hPa | 1hr, day, mon | 197901 | 202608 |
+| `va975` | Northward Wind | m s-1 | 975 hPa | 1hr, day, mon | 197901 | 202608 |
+| `vas` | Northward Near-Surface Wind | m s-1 |  | 20min, 1hr, day, mon | 197901 | 202608 |
 | `vasmean` | Northward Near-Surface Wind | m s-1 |  | 1hr | 197901 | 202608 |
 | `visibility` | Visibility at 1.5m | m |  | 1hr | 197901 | 202608 |
 | `wa10` | Upward Air Velocity | m s-1 | 10 hPa | 3hr, day, mon | 197901 | 202608 |
 | `wa100` | Upward Air Velocity | m s-1 | 100 hPa | 3hr, day, mon | 197901 | 202608 |
-| `wa1000` | pressure | hPa | 1000 hPa | 1hr, day, mon | 197901 | 202608 |
+| `wa1000` | Upward Air Velocity | m s-1 | 1000 hPa | 1hr, day, mon | 197901 | 202608 |
 | `wa150` | Upward Air Velocity | m s-1 | 150 hPa | 3hr, day, mon | 197901 | 202608 |
 | `wa20` | Upward Air Velocity | m s-1 | 20 hPa | 3hr, day, mon | 197901 | 202608 |
 | `wa200` | Upward Air Velocity | m s-1 | 200 hPa | 1hr, day, mon | 197901 | 202608 |
@@ -244,19 +244,19 @@ Hourly radiation is a mean over the hour, stamped at the half hour. Times are UT
 | `wa400` | Upward Air Velocity | m s-1 | 400 hPa | 1hr, day, mon | 197901 | 202608 |
 | `wa50` | Upward Air Velocity | m s-1 | 50 hPa | 3hr, day, mon | 197901 | 202608 |
 | `wa500` | Upward Air Velocity | m s-1 | 500 hPa | 1hr, day, mon | 197901 | 202608 |
-| `wa600` | pressure | hPa | 600 hPa | 1hr, day, mon | 197901 | 202608 |
+| `wa600` | Upward Air Velocity | m s-1 | 600 hPa | 1hr, day, mon | 197901 | 202608 |
 | `wa70` | Upward Air Velocity | m s-1 | 70 hPa | 3hr, day, mon | 197901 | 202608 |
-| `wa700` | pressure | hPa | 700 hPa | 1hr, day, mon | 197901 | 202608 |
-| `wa750` | pressure | hPa | 750 hPa | 1hr, day, mon | 197901 | 202608 |
-| `wa800` | pressure | hPa | 800 hPa | 1hr, day, mon | 197901 | 202608 |
-| `wa850` | pressure | hPa | 850 hPa | 1hr, day, mon | 197901 | 202608 |
-| `wa900` | pressure | hPa | 900 hPa | 1hr, day, mon | 197901 | 202608 |
-| `wa925` | pressure | hPa | 925 hPa | 1hr, day, mon | 197901 | 202608 |
-| `wa950` | pressure | hPa | 950 hPa | 1hr, day, mon | 197901 | 202608 |
-| `wa975` | pressure | hPa | 975 hPa | 1hr, day, mon | 197901 | 202608 |
+| `wa700` | Upward Air Velocity | m s-1 | 700 hPa | 1hr, day, mon | 197901 | 202608 |
+| `wa750` | Upward Air Velocity | m s-1 | 750 hPa | 1hr, day, mon | 197901 | 202608 |
+| `wa800` | Upward Air Velocity | m s-1 | 800 hPa | 1hr, day, mon | 197901 | 202608 |
+| `wa850` | Upward Air Velocity | m s-1 | 850 hPa | 1hr, day, mon | 197901 | 202608 |
+| `wa900` | Upward Air Velocity | m s-1 | 900 hPa | 1hr, day, mon | 197901 | 202608 |
+| `wa925` | Upward Air Velocity | m s-1 | 925 hPa | 1hr, day, mon | 197901 | 202608 |
+| `wa950` | Upward Air Velocity | m s-1 | 950 hPa | 1hr, day, mon | 197901 | 202608 |
+| `wa975` | Upward Air Velocity | m s-1 | 975 hPa | 1hr, day, mon | 197901 | 202608 |
 | `wap10` | Upward air velocity in pressure/second | Pa s-1 | 10 hPa | 3hr, day, mon | 197901 | 202608 |
 | `wap100` | Upward air velocity in pressure/second | Pa s-1 | 100 hPa | 3hr, day, mon | 197901 | 202608 |
-| `wap1000` | pressure | hPa | 1000 hPa | 1hr, day, mon | 197901 | 202608 |
+| `wap1000` | Upward air velocity in pressure/second | Pa s-1 | 1000 hPa | 1hr, day, mon | 197901 | 202608 |
 | `wap150` | Upward air velocity in pressure/second | Pa s-1 | 150 hPa | 3hr, day, mon | 197901 | 202608 |
 | `wap20` | Upward air velocity in pressure/second | Pa s-1 | 20 hPa | 3hr, day, mon | 197901 | 202608 |
 | `wap200` | Upward air velocity in pressure/second | Pa s-1 | 200 hPa | 1hr, day, mon | 197901 | 202608 |
@@ -266,22 +266,22 @@ Hourly radiation is a mean over the hour, stamped at the half hour. Times are UT
 | `wap400` | Upward air velocity in pressure/second | Pa s-1 | 400 hPa | 1hr, day, mon | 197901 | 202608 |
 | `wap50` | Upward air velocity in pressure/second | Pa s-1 | 50 hPa | 3hr, day, mon | 197901 | 202608 |
 | `wap500` | Upward air velocity in pressure/second | Pa s-1 | 500 hPa | 1hr, day, mon | 197901 | 202608 |
-| `wap600` | pressure | hPa | 600 hPa | 1hr, day, mon | 197901 | 202608 |
+| `wap600` | Upward air velocity in pressure/second | Pa s-1 | 600 hPa | 1hr, day, mon | 197901 | 202608 |
 | `wap70` | Upward air velocity in pressure/second | Pa s-1 | 70 hPa | 3hr, day, mon | 197901 | 202608 |
-| `wap700` | pressure | hPa | 700 hPa | 1hr, day, mon | 197901 | 202608 |
-| `wap750` | pressure | hPa | 750 hPa | 1hr, day, mon | 197901 | 202608 |
-| `wap800` | pressure | hPa | 800 hPa | 1hr, day, mon | 197901 | 202608 |
-| `wap850` | pressure | hPa | 850 hPa | 1hr, day, mon | 197901 | 202608 |
-| `wap900` | pressure | hPa | 900 hPa | 1hr, day, mon | 197901 | 202608 |
-| `wap925` | pressure | hPa | 925 hPa | 1hr, day, mon | 197901 | 202608 |
-| `wap950` | pressure | hPa | 950 hPa | 1hr, day, mon | 197901 | 202608 |
-| `wap975` | pressure | hPa | 975 hPa | 1hr, day, mon | 197901 | 202608 |
+| `wap700` | Upward air velocity in pressure/second | Pa s-1 | 700 hPa | 1hr, day, mon | 197901 | 202608 |
+| `wap750` | Upward air velocity in pressure/second | Pa s-1 | 750 hPa | 1hr, day, mon | 197901 | 202608 |
+| `wap800` | Upward air velocity in pressure/second | Pa s-1 | 800 hPa | 1hr, day, mon | 197901 | 202608 |
+| `wap850` | Upward air velocity in pressure/second | Pa s-1 | 850 hPa | 1hr, day, mon | 197901 | 202608 |
+| `wap900` | Upward air velocity in pressure/second | Pa s-1 | 900 hPa | 1hr, day, mon | 197901 | 202608 |
+| `wap925` | Upward air velocity in pressure/second | Pa s-1 | 925 hPa | 1hr, day, mon | 197901 | 202608 |
+| `wap950` | Upward air velocity in pressure/second | Pa s-1 | 950 hPa | 1hr, day, mon | 197901 | 202608 |
+| `wap975` | Upward air velocity in pressure/second | Pa s-1 | 975 hPa | 1hr, day, mon | 197901 | 202608 |
 | `wsgs` | Near-Surface Wind Speed of Gust | m s-1 |  | 1hr | 197901 | 202608 |
 | `wsgsmax` | 20-Minute Maximum Near-Surface Wind Speed of Gust | m s-1 |  | 20min, 1hr, day, mon | 197901 | 202608 |
-| `z0` | Surface Roughness Length | m | 0 hPa | day, mon | 197901 | 202608 |
+| `z0` | Surface Roughness Length | m |  | day, mon | 197901 | 202608 |
 | `zg10` | Geopotential Height | m | 10 hPa | 3hr, day, mon | 197901 | 202608 |
 | `zg100` | Geopotential Height | m | 100 hPa | 3hr, day, mon | 197901 | 202608 |
-| `zg1000` | pressure | hPa | 1000 hPa | 1hr, day, mon | 197901 | 202608 |
+| `zg1000` | Geopotential Height | m | 1000 hPa | 1hr, day, mon | 197901 | 202608 |
 | `zg150` | Geopotential Height | m | 150 hPa | 3hr, day, mon | 197901 | 202608 |
 | `zg20` | Geopotential Height | m | 20 hPa | 3hr, day, mon | 197901 | 202608 |
 | `zg200` | Geopotential Height | m | 200 hPa | 1hr, day, mon | 197901 | 202608 |
@@ -291,15 +291,15 @@ Hourly radiation is a mean over the hour, stamped at the half hour. Times are UT
 | `zg400` | Geopotential Height | m | 400 hPa | 1hr, day, mon | 197901 | 202608 |
 | `zg50` | Geopotential Height | m | 50 hPa | 3hr, day, mon | 197901 | 202608 |
 | `zg500` | Geopotential Height | m | 500 hPa | 1hr, day, mon | 197901 | 202608 |
-| `zg600` | pressure | hPa | 600 hPa | 1hr, day, mon | 197901 | 202608 |
+| `zg600` | Geopotential Height | m | 600 hPa | 1hr, day, mon | 197901 | 202608 |
 | `zg70` | Geopotential Height | m | 70 hPa | 3hr, day, mon | 197901 | 202608 |
-| `zg700` | pressure | hPa | 700 hPa | 1hr, day, mon | 197901 | 202608 |
-| `zg750` | pressure | hPa | 750 hPa | 1hr, day, mon | 197901 | 202608 |
-| `zg800` | pressure | hPa | 800 hPa | 1hr, day, mon | 197901 | 202608 |
-| `zg850` | pressure | hPa | 850 hPa | 1hr, day, mon | 197901 | 202608 |
-| `zg900` | pressure | hPa | 900 hPa | 1hr, day, mon | 197901 | 202608 |
-| `zg925` | pressure | hPa | 925 hPa | 1hr, day, mon | 197901 | 202608 |
-| `zg950` | pressure | hPa | 950 hPa | 1hr, day, mon | 197901 | 202608 |
-| `zg975` | pressure | hPa | 975 hPa | 1hr, day, mon | 197901 | 202608 |
+| `zg700` | Geopotential Height | m | 700 hPa | 1hr, day, mon | 197901 | 202608 |
+| `zg750` | Geopotential Height | m | 750 hPa | 1hr, day, mon | 197901 | 202608 |
+| `zg800` | Geopotential Height | m | 800 hPa | 1hr, day, mon | 197901 | 202608 |
+| `zg850` | Geopotential Height | m | 850 hPa | 1hr, day, mon | 197901 | 202608 |
+| `zg900` | Geopotential Height | m | 900 hPa | 1hr, day, mon | 197901 | 202608 |
+| `zg925` | Geopotential Height | m | 925 hPa | 1hr, day, mon | 197901 | 202608 |
+| `zg950` | Geopotential Height | m | 950 hPa | 1hr, day, mon | 197901 | 202608 |
+| `zg975` | Geopotential Height | m | 975 hPa | 1hr, day, mon | 197901 | 202608 |
 | `zmla` | Height of Boundary Layer | m |  | 1hr, day, mon | 197901 | 202608 |
-| `ztp` |  |  |  | 1hr | 197901 | 202608 |
+| `ztp` | Tropopause height | m |  | 1hr | 197901 | 202608 |

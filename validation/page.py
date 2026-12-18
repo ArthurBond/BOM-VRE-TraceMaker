@@ -22,11 +22,11 @@ def pct(x: float, d: int = 1) -> str:
 def line_chart(series: list[tuple[str, list[float], str, str]], xlabels: list[tuple[int, str]],
                title: str, w: int = 960, h: int = 300, ymax: float = 1.0, ylabel: str = "Capacity factor") -> str:
     """series: (name, values, colour, dash). Values are 0..ymax."""
-    l, r, t, b = 52, 12, 14, 34
+    l, r, t, b = 52, 30, 14, 34
     n = max(len(v) for _, v, _, _ in series)
     x = lambda i: l + (w - l - r) * i / max(n - 1, 1)
     y = lambda v: t + (h - t - b) * (1 - v / ymax)
-    out = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(title)}">']
+    out = [f'<div class="chart" tabindex="0"><svg viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(title)}">']
     for k in range(0, 5):
         v = ymax * k / 4
         out.append(f'<line x1="{l}" x2="{w - r}" y1="{y(v):.1f}" y2="{y(v):.1f}" class="g"/>'
@@ -34,11 +34,18 @@ def line_chart(series: list[tuple[str, list[float], str, str]], xlabels: list[tu
     for i, lab in xlabels:
         out.append(f'<text x="{x(i):.1f}" y="{h - 10}" class="ax" text-anchor="middle">{html.escape(lab)}</text>')
     for name, vals, col, dash in series:
-        pts = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in enumerate(vals) if v is not None)
-        out.append(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="2"'
-                   f'{f" stroke-dasharray={chr(34)}{dash}{chr(34)}" if dash else ""} stroke-linejoin="round"/>')
+        runs, run = [], []  # a gap (None) breaks the line
+        for i, v in enumerate(vals):
+            if v is None:
+                runs, run = runs + [run], []
+            else:
+                run.append(f"{x(i):.1f},{y(v):.1f}")
+        for seg in runs + [run]:
+            if len(seg) > 1:
+                out.append(f'<polyline points="{" ".join(seg)}" fill="none" stroke="{col}" stroke-width="2"'
+                           f'{f" stroke-dasharray={chr(34)}{dash}{chr(34)}" if dash else ""} stroke-linejoin="round"/>')
     out.append(f'<text x="14" y="{t + (h - t - b) / 2}" class="ax" transform="rotate(-90 14 {t + (h - t - b) / 2})" text-anchor="middle">{ylabel}</text>')
-    out.append("</svg>")
+    out.append("</svg></div>")
     return "\n".join(out)
 
 
@@ -53,19 +60,25 @@ def row(cells: list[str], head: bool = False) -> str:
     return "<tr>" + "".join(f"<{tag}>{c}</{tag}>" for c in cells) + "</tr>"
 
 
+def month_name(iso: str) -> str:
+    y, m = iso[:4], int(iso[5:7])
+    return ["January", "February", "March", "April", "May", "June", "July", "August",
+            "September", "October", "November", "December"][m - 1] + " " + y
+
+
 def build(res: dict) -> str:
     s = res["scada"]
     cal, blind = s["calibrated"], s["blind"]
     fit = res["fit"]
     fort = s["sample_fortnight"]
-    days = [(i, fort["time"][i][5:10].replace("-", "/")[3:] + "/" + fort["time"][i][5:7])
-            for i in range(0, len(fort["time"]), 96)]
-    days = [(i, f'{int(t[8:10])} Jul') for i, t in ((i, fort["time"][i]) for i in range(0, len(fort["time"]), 96))]
+    import datetime as dt
+    stamp = [dt.datetime.fromisoformat(t) for t in fort["time"]]
+    days = [(i, f"{t.day} {t:%b}") for i, t in enumerate(stamp) if t.hour == 12 and t.minute == 0 and (t - stamp[0]).days % 2 == 0]
+    span = f"{stamp[0].day} {stamp[0]:%B} to {(stamp[-1] - dt.timedelta(minutes=30)).day} {stamp[-1] - dt.timedelta(minutes=30):%B %Y}"
     hero = line_chart([("Observed", fort["obs"], C["obs"], ""), ("Trace", fort["model"], C["model"], "")],
-                      days, "Half-hourly capacity factor, 1 to 14 July 2025: trace against measured output")
+                      days, f"Half-hourly capacity factor, {span}: trace against measured output")
 
     months = list(s["monthly"])
-    mlab = [(i, m[2:4] + "/" + m[5:7] if m[5:7] in ("01", "07") else "") for i, m in enumerate(months)]
     mlab = [(i, f"{['Jan','Jul'][m[5:7] == '07']} {m[:4]}") for i, m in enumerate(months) if m[5:7] in ("01", "07")]
     monthly = line_chart([("Observed", [v[1] for v in s["monthly"].values()], C["obs"], ""),
                           ("Trace", [v[0] for v in s["monthly"].values()], C["model"], "")],
@@ -73,7 +86,7 @@ def build(res: dict) -> str:
 
     q = list(range(0, 101, 25))
     dur = line_chart([("Observed", s["duration"]["obs"], C["obs"], ""), ("Trace", s["duration"]["model"], C["model"], "")],
-                     [(i, f"{i}% of time") for i in q], "Duration curves of half-hourly capacity factor, held-out months", h=260)
+                     [(i, f"{i}%") for i in q], "Duration curves of half-hourly capacity factor, held-out months", h=260)
 
     aemo_html = ""
     for isp, label in (("aemo-isp-2026", "AEMO 2026 ISP"), ("aemo-isp-2024", "AEMO 2024 ISP")):
@@ -86,7 +99,7 @@ def build(res: dict) -> str:
         dchart = ""
         if d:
             dchart = (line_chart([("AEMO", d["aemo"], C["aemo"], "6 4"), ("This trace", d["ours"], C["model"], "")],
-                                 [(i, f"{i}% of time") for i in q], f"Duration curves, reference year 2018–19: this trace and the {label} trace", h=240)
+                                 [(i, f"{i}%") for i in q], f"Duration curves, reference year 2018–19: this trace and the {label} trace", w=680, h=260)
                       + legend([("This trace", C["model"], ""), (f"{label}", C["aemo"], "6 4")]))
         aemo_html = f"""
 <h2>Against AEMO's own trace</h2>
@@ -95,7 +108,9 @@ calendar years so that weekdays line up; the script finds that shift by correlat
 to the real weather dates. Across {len(a["years"])} reference years the mean half-hourly correlation is
 <strong>{a["mean_corr"]:.2f}</strong>, and this trace's mean capacity factor is
 {abs(a["mean_bias"]) * 100:.1f} percentage points {"above" if a["mean_bias"] > 0 else "below"} AEMO's.
-Nothing was fitted to AEMO's trace.</p>
+Nothing was fitted to AEMO's trace. In every year the best match is with this trace moved half an hour later,
+so AEMO's half-hours are probably stamped about 15 minutes earlier than the measured data; the gain is small (about 0.003 in correlation).
+AEMO calibrates its traces to measured output with a different method and its own losses, so the levels need not agree.</p>
 {dchart}
 <div class="scroll"><table>
 <caption>Each reference year (July to June): this trace against {label}</caption>
@@ -123,18 +138,21 @@ main {{ max-width: 62rem; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2.5re
 a {{ color: var(--aemo); text-underline-offset: .18em; }}
 a:focus-visible {{ outline: 2px solid var(--obs); outline-offset: 3px; border-radius: 2px; }}
 .home {{ display: inline-block; margin-bottom: 3rem; color: var(--muted); }}
-h1 {{ font-size: clamp(2.1rem, 5.5vw, 3.6rem); font-weight: 720; font-stretch: 112%; line-height: 1.05; letter-spacing: -.02em; margin: 0 0 1.2rem; max-width: 16ch; }}
+h1 {{ font-size: clamp(2.1rem, 5.5vw, 3.6rem); font-weight: 720; font-stretch: 112%; line-height: 1.05; letter-spacing: -.02em; margin: 0 0 1.2rem; max-width: 21ch; }}
 h2 {{ font-size: 1.5rem; font-weight: 650; font-stretch: 108%; margin: 3.5rem 0 .8rem; }}
 .lead {{ font-size: 1.25rem; line-height: 1.5; color: #dbe5e3; }}
 figure {{ margin: 2rem 0 0; }}
 figure.hero {{ background: var(--panel); border-radius: 14px; padding: 1.2rem 1rem .6rem; margin-top: 2.5rem; }}
 figcaption {{ color: var(--muted); font-size: .95rem; margin-top: .4rem; }}
 svg {{ width: 100%; height: auto; display: block; }}
+.chart {{ overflow-x: auto; }}
+.chart:focus-visible {{ outline: 2px solid var(--obs); outline-offset: 3px; }}
+@media (max-width: 40rem) {{ .chart svg {{ min-width: 36rem; }} }}
 svg .g {{ stroke: var(--rule); stroke-width: 1; }}
 svg .ax {{ fill: var(--muted); font: 12px Archivo, system-ui, sans-serif; }}
 .legend {{ display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: .6rem 0 0; color: var(--muted); font-size: .95rem; }}
 .legend i {{ display: inline-block; width: 1.6rem; border-top: 3px solid; vertical-align: middle; margin-right: .5rem; }}
-.scores {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem 2rem; margin: 1.6rem 0 0; }}
+.scores {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 1rem 2rem; margin: 1.6rem 0 0; }}
 .scores div {{ border-top: 2px solid var(--model); padding-top: .6rem; }}
 .scores b {{ display: block; font-size: 2rem; font-weight: 650; font-stretch: 105%; line-height: 1.2; }}
 .scores span {{ color: var(--muted); font-size: .95rem; }}
@@ -164,8 +182,8 @@ Here it is tested on Goyder South Wind Farm near Burra, South Australia, using o
 <figure class="hero">
 {hero}
 {legend([("Measured output (AEMO SCADA, both stages)", C["obs"], ""), ("Trace from BARRA-C2", C["model"], "")])}
-<figcaption>Two weeks of held-out data, 1 to 14 July 2025. Neither the weather nor these weeks were used to tune the trace.
-Gaps are half-hours when AEMO's dispatch was capping the farm, which the comparison leaves out.</figcaption>
+<figcaption>Two weeks of held-out data, {span}. Neither the weather nor these weeks were used to tune the trace.
+Gaps in the measured line are half-hours when AEMO's dispatch was capping the farm, which the comparison leaves out.</figcaption>
 </figure>
 
 <div class="scores">
@@ -178,8 +196,8 @@ Gaps are half-hours when AEMO's dispatch was capping the farm, which the compari
 <div class="prose">
 <h2>How well it matches</h2>
 <p>The scores above compare the trace with Goyder South's measured output from
-{res["validation"][0][:7].replace("-", "/")} to {res["validation"][1][:7].replace("-", "/")}, {sc["calibrated"]["n"]:,} half-hours in all.
-Two numbers were fitted on {res["calibration"][0][:4]} alone: a wind speed scale of {fit["speed_scale"]:.2f} and
+{month_name(res["validation"][0])} to {month_name(res["validation"][1])}, {sc["calibrated"]["n"]:,} half-hours in all.
+Two numbers were fitted on {month_name(res["calibration"][0])} to {month_name(res["calibration"][1])} alone: a wind speed scale of {fit["speed_scale"]:.2f} and
 a loss factor of {pct(fit["losses"])}. Without them, using the tool's defaults, the half-hourly correlation is
 {blind["corr"]:.2f} and the bias is {blind["bias"] * 100:+.1f} points. The fit moves the level of the trace;
 the timing comes straight from the weather.</p>
@@ -192,13 +210,14 @@ the timing comes straight from the weather.</p>
 <figure>
 {dur}
 {legend([("Measured", C["obs"], ""), ("Trace", C["model"], "")])}
-<figcaption>Share of half-hours above each capacity factor, held-out months.</figcaption>
+<figcaption>Share of half-hours (across) above each capacity factor (up), held-out months.</figcaption>
 </figure>
 <div class="prose">
-<p class="small">Measured output is the sum of AEMO's 5-minute SCADA for units GSWF1A and GSWF1B1 ({sc["capacity_mw"]:.0f} MW),
-averaged to half-hours. Half-hours when either unit was capped by dispatch (semi-dispatch cap) are left out,
-so curtailment is not counted as a weather miss: {sc["uncurtailed_half_hours"]:,} of {sc["half_hours"]:,} half-hours remain.
-Turbine outages are still in the measured data. Checking the timing, the correlation peaks at zero lag.</p>
+<p class="small">Measured output is AEMO's 5-minute SCADA for units GSWF1A and GSWF1B1, averaged to half-hours and divided by
+5.5 MW times the number of turbines available at the time, which AEMO also publishes. That takes out the long commissioning
+ramp (the farm did not reach all 75 turbines until mid-2025) and turbine outages, leaving the weather. Half-hours when dispatch
+capped either unit are left out ({pct(sc["capped_share"], 0)} of them), so curtailment is not counted as a weather miss:
+{sc["uncurtailed_half_hours"]:,} of {sc["half_hours"]:,} half-hours remain. The correlation peaks at zero lag, so the timing is right.</p>
 {aemo_html}
 
 <h2>How a trace is made</h2>
@@ -226,7 +245,7 @@ uv run tracemaker solar --lat -33.60 --lon 138.90 --years 2011-2025 --name Burra
 <a href="https://doi.org/10.25914/1X6G-2V48">doi:10.25914/1X6G-2V48</a>, licensed
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; Su et al. (2025), Journal of Southern Hemisphere
 Earth Systems Science 75, ES25032. Output and capacity: AEMO NEMWEB and MMSDM. AEMO ISP traces from AEMO
-(2024 traces via the Open-ISP mirror). Turbine positions © OpenStreetMap contributors (ODbL).
+(2024 ISP traces via the Open-ISP data mirror). Turbine positions © OpenStreetMap contributors (ODbL).
 Built with public data only; nothing here comes from my employer. Views are my own.</p>
 </div>
 </main>
