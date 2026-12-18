@@ -44,7 +44,8 @@ Column 01 is the half-hour from 00:00 to 00:30.
 
 Without `--model-years`, each file holds its reference year on the real weather dates. With it,
 the reference year is repeated over the model years. Each copy moves by the whole number of weeks
-nearest the calendar gap, so weekdays stay put. A test checks this against AEMO's own 2024 ISP file.
+nearest the calendar gap, so weekdays stay put. Against AEMO's own 2024 ISP files this reproduces
+about 92% of half-hours exactly; AEMO also moves some days by rules it does not publish (a test checks this).
 
 ## How it works
 
@@ -52,7 +53,8 @@ nearest the calendar gap, so weekdays stay put. A test checks this against AEMO'
 uses it. Wind uses `ua`, `va` and `ta` at the hub height (or the levels around it) and sea-level
 pressure `psl`. Solar uses `rsdsdir` and `rsdsdif` (direct and diffuse sunlight on the horizontal),
 `tas` and `uas`, `vas`. All 20-minute values are instantaneous at their UTC time stamp, radiation
-included: their trapezoid mean matches the hourly-mean `rsds` to within 0.3%.
+included: averaged by the trapezoid rule, they match the hourly-mean `rsds` to within 0.6% over a
+month (1 to 2% in a typical hour), measured near Burra in January and July 2024.
 `docs/VARIABLES.md` lists every variable, height and frequency on the server (`tracemaker variables` remakes it).
 
 **Wind.** Hub-height speed → air density at the hub from pressure, orography and temperature →
@@ -92,9 +94,18 @@ August 2026, which the fit never saw:
 | RMSE | 16.3% | 17.0% |
 
 Against AEMO's 2024 ISP trace for Goyder South over the 13 reference years 2011 to 2023, the mean
-half-hourly correlation is 0.83, and this trace's mean is about 5.7 points higher. The best timing
-match is with this trace moved half an hour later, in every year. So AEMO's time stamps are
-probably about 15 minutes earlier than these (inferred, not confirmed by AEMO). Full numbers are in
+half-hourly correlation is 0.84, and this trace's mean is about 5.6 points higher. AEMO's 2023
+reference year stops following the weather in April to June 2023 (correlation about 0.1), so AEMO
+probably filled those months from other data; they are left out of its score. In every year the
+best timing match is with this trace moved half an hour earlier, so AEMO's half-hours are probably
+stamped about 15 minutes earlier than these (inferred, not confirmed by AEMO).
+
+Against AEMO's UIGF (its own estimate of what the farm could have produced, which exists for capped
+half-hours too), the held-out correlation is 0.88 over 20,423 half-hours.
+
+AEMO's 2025 IASR says its traces use "BoM BARRA2". It does not say which member (BARRA-R2 at 12 km or
+BARRA-C2 at 4 km). The 2026 ISP files sit behind a browser check on aemo.com.au; when downloaded,
+put them in `aemo-isp-2026/wind/` and the script compares them too. Full numbers are in
 `validation/results/goyder_south.json`; `validation/page.py` builds the results page from them.
 
 Known limits: the GE 5.5-158 power curve is not public, so the curve is generic for its specific

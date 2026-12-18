@@ -69,9 +69,12 @@ def load_scada(ref: Path) -> pd.DataFrame:
         "capped": wide["semidispatchcap"].max(axis=1),
     })
     farm["turbines"] = elav.sum(axis=1, min_count=2).reindex(farm.index, method="ffill", limit=6)
+    limit = g.pivot_table(index="run_datetime", columns="duid", values="local_limit_mw", aggfunc="first")
+    farm["limit"] = limit.sum(axis=1, min_count=2).reindex(farm.index, method="ffill", limit=6)
     # 5-minute intervals ending T-25 .. T make the half-hour ending T.
     r = farm.resample("30min", label="right", closed="right")
-    hh = r.agg({"scada": "mean", "uigf": "mean", "capped": "max", "turbines": "min"})
+    hh = r.agg({"scada": "mean", "uigf": "mean", "capped": "max", "turbines": "min", "limit": "min"})
+    hh["limited"] = hh["limit"] < 0.98 * TURBINE_MW * hh.turbines  # a local limit below the turbines' rating
     hh["full"] = r["scada"].count() == 6
     hh["cf"] = hh.scada / (TURBINE_MW * hh.turbines)
     hh["uigf_cf"] = hh.uigf / (TURBINE_MW * hh.turbines)
@@ -98,11 +101,12 @@ def main() -> None:
     # --- Against SCADA -------------------------------------------------------------
     hh = load_scada(ref).loc[CAL[0]:VAL[1]]
     usable = hh.full & (hh.turbines >= MIN_TURBINES)
-    clean = hh[usable & (hh.capped == 0)]  # not capped by dispatch
+    clean = hh[usable & (hh.capped == 0) & ~hh.limited]  # not capped by dispatch or a local limit
     obs = clean.cf.clip(upper=1.0)
     res["scada"] = {"capacity_mw": 412.0, "turbine_mw": TURBINE_MW, "min_turbines": MIN_TURBINES,
                     "half_hours": int(usable.sum()), "uncurtailed_half_hours": int(len(clean)),
                     "capped_share": float((hh[usable].capped > 0).mean()),
+                    "limited_share": float(hh[usable].limited.mean()),
                     "mean_cf_uncurtailed": float(obs.mean())}
 
     def fit(scale: float) -> tuple[float, float]:
@@ -170,8 +174,15 @@ def main() -> None:
                 print(f"{isp} {y}: no overlap found (ours {ours.index[0]} to {ours.index[-1]}, {ours.isna().sum()} gaps)")
                 continue
             mapped = first.shift(freq=-best_shift)
-            rows[y] = scores(ours, mapped) | {"shift_days": best_shift.days,
-                                              "lag_scan": lag_scan(ours, mapped)}
+            # A month where AEMO's trace stops following the weather (correlation under 0.3)
+            # means AEMO filled it from other data. Flag those months and score without them.
+            both = pd.DataFrame({"o": ours, "a": mapped}).dropna()
+            monthly = both.groupby(both.index.to_period("M")).apply(lambda x: x.o.corr(x.a))
+            filled = [str(m) for m, r in monthly.items() if r < 0.3 and len(both.loc[str(m)]) > 1000]
+            keep = ~both.index.to_period("M").astype(str).isin(filled)
+            rows[y] = scores(both.o[keep], both.a[keep]) | {
+                "shift_days": best_shift.days, "filled_months": filled,
+                "lag_scan": lag_scan(both.o[keep], both.a[keep])}
             if y == 2019:
                 m2, a2 = ours.align(mapped, join="inner")
                 dur = {"ours": duration(m2), "aemo": duration(a2)}

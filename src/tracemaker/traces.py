@@ -96,9 +96,10 @@ def onto_model_years(ref: pd.Series, ref_year: int, model_years: list[int]) -> p
     """Lay one reference year onto later model (financial) years the way AEMO's ISP files do.
 
     Each model year is the reference year moved by the whole number of weeks nearest the
-    calendar gap, so weekdays stay put (checked against AEMO's 2024 ISP files: every shift
-    is a multiple of 7 days). The day or two a 52-week shift leaves uncovered at either end
-    of a model year are filled from the week next to it.
+    calendar gap, so weekdays stay put. The day or two a 52-week shift leaves uncovered at
+    either end of a model year are filled from the week next to it. Against AEMO's 2024 ISP
+    files this reproduces about 92% of half-hours: AEMO sometimes changes the shift by a
+    week partway through a model year and moves some other days, by rules it does not publish.
     """
     start = pd.Timestamp(f"{ref_year - 1}-07-01")
     parts = []
